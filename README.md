@@ -1,6 +1,21 @@
-<div align="center">
+```text
+> boot sequence initiated
+> signal detected :: kawin_a_n
 
-<img src="assets/hero.svg" alt="Kawin A N: backend systems and applied ML" width="100%"/>
+██╗  ██╗ █████╗ ██╗    ██╗██╗███╗   ██╗     █████╗     ███╗   ██╗
+██║ ██╔╝██╔══██╗██║    ██║██║████╗  ██║    ██╔══██╗    ████╗  ██║
+█████╔╝ ███████║██║ █╗ ██║██║██╔██╗ ██║    ███████║    ██╔██╗ ██║
+██╔═██╗ ██╔══██║██║███╗██║██║██║╚██╗██║    ██╔══██║    ██║╚██╗██║
+██║  ██╗██║  ██║╚███╔███╔╝██║██║ ╚████║    ██║  ██║    ██║ ╚████║
+╚═╝  ╚═╝╚═╝  ╚═╝ ╚══╝╚══╝ ╚═╝╚═╝  ╚═══╝    ╚═╝  ╚═╝    ╚═╝  ╚═══╝
+
+
+  backend systems  /  applied ML  /  class of 2027
+
+> status: building_
+```
+
+<div align="center">
 
 <br/>
 
