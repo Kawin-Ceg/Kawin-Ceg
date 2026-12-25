@@ -1,166 +1,148 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1020,100:6d28d9&height=170&section=header&text=GET%20%2Fkawin&fontSize=52&fontColor=ffffff&fontAlignY=40&desc=Backend%20%26%20ML%20%C2%B7%20CEG%2C%20Anna%20University&descAlignY=62&descSize=17" width="100%"/>
-
-**Backend & ML-focused developer. I like building things end to end: API, database, model, UI, and making sure they actually work.**
-
-<a href="https://www.linkedin.com/in/kawin-an/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>
-<a href="https://leetcode.com/u/Kawin_code_catalyst/"><img src="https://img.shields.io/badge/LeetCode-550%2B-FFA116?style=flat-square&logo=leetcode&logoColor=black"/></a>
-<img src="https://img.shields.io/badge/NatWest-Incoming%20SDE%20Intern%202027-42145F?style=flat-square"/>
-<!-- Add once live: <a href="PORTFOLIO_URL"><img src="https://img.shields.io/badge/Portfolio-111827?style=flat-square&logo=vercel&logoColor=white"/></a> -->
-
-</div>
-
----
-
-## API Reference &nbsp;`v2027.1`
-
-> **Base URL:** `github.com/Kawin-Ceg` &nbsp;·&nbsp; **Auth:** none required &nbsp;·&nbsp; **Status:** `200 OK`
-> Scroll down to call each endpoint, or jump straight to one:
-
-| Method | Endpoint | Returns |
-|:--:|:--|:--|
-| ![GET](https://img.shields.io/badge/GET-22c55e?style=flat-square) | [`/me`](#get-me) | Who I am |
-| ![GET](https://img.shields.io/badge/GET-22c55e?style=flat-square) | [`/projects`](#get-projects) | What I've built |
-| ![GET](https://img.shields.io/badge/GET-22c55e?style=flat-square) | [`/experience`](#get-experience) | Where I've worked and led |
-| ![GET](https://img.shields.io/badge/GET-22c55e?style=flat-square) | [`/stack`](#get-stack) | What I build with |
-| ![GET](https://img.shields.io/badge/GET-22c55e?style=flat-square) | [`/certifications`](#get-certifications) | Proof I finished the courses |
-| ![POST](https://img.shields.io/badge/POST-f59e0b?style=flat-square) | [`/contact`](#post-contact) | Talk to me |
-
----
-
-### GET /me
-
-```json
-{
-  "name": "Kawin A N",
-  "education": "B.Tech Information Technology, College of Engineering Guindy (Anna University), 2027",
-  "cgpa": 9.37,
-  "next": "SDE Intern @ NatWest, Summer 2027",
-  "focus": ["backend engineering", "applied ML"],
-  "leetcode_solved": "550+",
-  "leadership": "Senior Coordinator, ACM Student Chapter CEG",
-  "currently": "going deeper into system design and ML systems"
-}
-```
-
----
-
-### GET /projects
-
-<details open>
-<summary><b>🏥 HealthNexus</b> &nbsp;·&nbsp; two-tier AI healthcare intelligence platform (team of 3)</summary>
+<img src="assets/hero.svg" alt="Kawin A N: backend systems and applied ML" width="100%"/>
 
 <br/>
 
-**Stack:** FastAPI · SQLAlchemy · PostgreSQL + PostGIS · React (Vite) · Gemini 2.5 Flash
+<a href="#about"><code>about</code></a> &nbsp;/&nbsp;
+<a href="#projects"><code>projects</code></a> &nbsp;/&nbsp;
+<a href="#events"><code>events</code></a> &nbsp;/&nbsp;
+<a href="#stack"><code>stack</code></a> &nbsp;/&nbsp;
+<a href="#contact"><code>contact</code></a>
+
+<br/><br/>
+
+<a href="https://www.linkedin.com/in/kawin-an/"><img src="https://img.shields.io/badge/LinkedIn-0b0f0d?style=flat-square&logo=linkedin&logoColor=7dffb2&labelColor=0b0f0d"/></a>
+<a href="https://leetcode.com/u/Kawin_code_catalyst/"><img src="https://img.shields.io/badge/LeetCode-550%2B%20solved-0b0f0d?style=flat-square&logo=leetcode&logoColor=7dffb2&labelColor=0b0f0d"/></a>
+<img src="https://img.shields.io/badge/NatWest-SDE%20Intern%202027-0b0f0d?style=flat-square&labelColor=0b0f0d&color=0b0f0d"/>
+
+</div>
+
+<br/>
+
+## about
+
+I build backend systems and the ML that runs inside them.
+
+- B.Tech IT at **College of Engineering, Guindy**, class of 2027
+- Joining **NatWest** as an SDE Intern in Summer 2027
+- Senior Coordinator, Competitive Programming wing, **ACM Student Chapter CEG**
+- Currently going deeper into system design and ML systems
+
+<sub>Everything below opens on click.</sub>
+
+---
+
+## projects
+
+<details>
+<summary><b><code>$ open healthnexus</code></b> &nbsp; two-tier AI healthcare platform</summary>
+
+<br/>
+
+Health data exists at two scales: one person's body, and a community's spread of disease. HealthNexus handles both on one platform. Team of three.
 
 - **Tier 1, personal:** Isolation Forest flags unusual patterns in an individual's health data.
-- **Tier 2, community:** DBSCAN spots disease clusters across a region, backed by PostGIS.
-- **SQL-grounded RAG chatbot** that answers from the user's own records instead of making things up.
-- **Backend depth:** 124-table PostgreSQL schema, four-role RBAC (user, pending PHC, PHC worker, admin), JWT auth with rotating refresh tokens in httpOnly cookies, HMAC-SHA256 OTP verification, and an identity-verification flow for PHC workers.
+- **Tier 2, community:** DBSCAN finds disease clusters across a region, backed by PostGIS.
+- **Assistant:** SQL-grounded RAG. It retrieves real rows from the user's own records before Gemini answers.
+- **Backend:** 124-table PostgreSQL schema, four-role RBAC, JWT with rotating refresh tokens in httpOnly cookies, HMAC-SHA256 OTP verification, identity verification for PHC workers.
+
+**Why these choices**
+- *Isolation Forest:* there are no labelled anomalies per user, so an unsupervised method fits.
+- *DBSCAN:* clusters are spatial and irregular, so no preset cluster count and noise points stay noise.
+- *Rotating refresh tokens:* a stolen token stops working after the next rotation.
+
+`FastAPI` `SQLAlchemy` `PostgreSQL + PostGIS` `React (Vite)` `Gemini 2.5 Flash`
 
 </details>
 
 <details>
-<summary><b>⚖️ NyayaNet</b> &nbsp;·&nbsp; AI-powered legal platform, built for Technovation (team of 6)</summary>
+<summary><b><code>$ open nyayanet</code></b> &nbsp; legal platform, built for Technovation</summary>
 
 <br/>
 
-**Stack:** React · FastAPI
+Team of six, national-level event. I built the JWT authentication, the case management dashboard, and **NyayaNet GPT**, a legal Q&A interface for Indian law. I scraped and preprocessed Indian legal statutes and fine-tuned a language model to power the Q&A engine, then presented the architecture and AI pipeline to an industry jury.
 
-- Built the full-stack modules: JWT authentication, a case management dashboard, and **NyayaNet GPT**, a legal Q&A interface for Indian law.
-- Scraped and preprocessed Indian legal statutes, then fine-tuned a language model to power the Q&A engine.
-- Presented the architecture and AI pipeline to an industry jury at **Technovation**.
+`React` `FastAPI`
 
 </details>
 
 <details>
-<summary><b>🎮 PlayWise 2.0</b> &nbsp;·&nbsp; gaming habit tracker with burnout-risk prediction</summary>
+<summary><b><code>$ open playwise</code></b> &nbsp; gaming habit tracker with burnout-risk prediction</summary>
 
 <br/>
 
-**Stack:** FastAPI · PostgreSQL · XGBoost · SHAP · React · Chrome Extension (MV3)
+A Chrome extension (MV3) logs play sessions across 45+ gaming sites. An XGBoost classifier estimates burnout risk and SHAP explains each prediction. A chat assistant answers questions over the user's own data, using SQL retrieval and Gemini streamed over SSE.
 
-A browser extension auto-logs play sessions across 45+ gaming sites. An XGBoost classifier estimates burnout risk, and SHAP explains each prediction. A chat assistant answers questions over the user's own data (SQL retrieval + Gemini, streamed over SSE).
+`FastAPI` `PostgreSQL` `XGBoost` `SHAP` `React`
 
 </details>
 
 <details>
-<summary><b>💰 FinMate</b> &nbsp;·&nbsp; personal finance app</summary>
+<summary><b><code>$ open finmate</code></b> &nbsp; personal finance app</summary>
 
 <br/>
 
-**Stack:** React · FastAPI · SQLAlchemy · PostgreSQL
+TF-IDF and XGBoost transaction categorization, rule-based anomaly detection (z-score, IQR, baseline deviation), budgeting and forecasting, JWT and OTP auth. The assistant, "MATE", answers from the user's transactions through SQL retrieval.
 
-TF-IDF + XGBoost transaction categorization, rule-based anomaly detection (z-score, IQR, baseline deviation), budgeting and forecasting, JWT + OTP auth. Chat assistant "MATE" queries the user's transactions via SQL retrieval.
+`React` `FastAPI` `SQLAlchemy` `PostgreSQL`
 
 </details>
 
 ---
 
-### GET /experience
+## events
 
-**Senior Coordinator, Competitive Programming Wing** · ACM Student Chapter, CEG · `Jun 2026 → present`
-- Led the second edition of **Prodigy** as **MindRush**, an auction-based challenge covering physics, chemistry and mathematics, for **250+ school students**.
+<details>
+<summary><b><code>$ cat events.log</code></b> &nbsp; what I've run at ACM CEG</summary>
 
-**Junior Coordinator, Competitive Programming Wing** · ACM Student Chapter, CEG · `Aug 2025 → Jun 2026`
-- **Prodigy:** designed **Synapse**, an auction-based challenge covering physics, chemistry and mathematics, played by **500+ school students**.
-- **CodeX:** problem setting, test case validation and automated contest operations for a national-level contest with **250+ participants**.
-- **CodHer:** coordinated a 24-hour women-centric hackathon with **500+ teams**; mentored participants and organised the presentation reviews.
+<br/>
 
-**Project Developer** · CEG Tech Forum · `Dec 2025 → Mar 2026`
-- Selected for the national-level **Technovation** event to build NyayaNet (see `/projects`).
+| Event | What I did | Scale |
+|:--|:--|:--|
+| **MindRush** (Prodigy, 2nd edition) | Led it | 250+ school students |
+| **Synapse** (Prodigy) | Designed an auction-based challenge across physics, chemistry and mathematics | 500+ school students |
+| **CodeX** | Problem setting, test validation, automated contest operations | 250+ participants, national level |
+| **CodHer** | Coordinated a 24-hour women-centric hackathon, mentored teams | 500+ teams |
 
-**Software Development Intern** · Anna Oasis
-- Worked on a live Android app on the Play Store, used by Anna University students and wardens.
-
----
-
-### GET /stack
-
-<p>
-<img src="https://skillicons.dev/icons?i=cpp,python,java,ts,react,fastapi,nodejs,postgres,docker,aws,git&theme=dark" />
-</p>
-
-<sub>Also: scikit-learn · XGBoost · SHAP · Pandas · SQLAlchemy · PostGIS</sub>
+</details>
 
 ---
 
-### GET /certifications
+## stack
 
-- **NPTEL Data Mining, Elite** (91%, top 5% of ~2,769 participants)
-- **IBM Data Science Professional Certificate** (Coursera)
+![Python](https://img.shields.io/badge/Python-0b0f0d?style=flat-square&logo=python&logoColor=7dffb2&labelColor=0b0f0d)
+![Java](https://img.shields.io/badge/Java-0b0f0d?style=flat-square&logo=openjdk&logoColor=7dffb2&labelColor=0b0f0d)
+![C++](https://img.shields.io/badge/C++-0b0f0d?style=flat-square&logo=cplusplus&logoColor=7dffb2&labelColor=0b0f0d)
+![TypeScript](https://img.shields.io/badge/TypeScript-0b0f0d?style=flat-square&logo=typescript&logoColor=7dffb2&labelColor=0b0f0d)
+![FastAPI](https://img.shields.io/badge/FastAPI-0b0f0d?style=flat-square&logo=fastapi&logoColor=7dffb2&labelColor=0b0f0d)
+![Node.js](https://img.shields.io/badge/Node.js-0b0f0d?style=flat-square&logo=nodedotjs&logoColor=7dffb2&labelColor=0b0f0d)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0b0f0d?style=flat-square&logo=postgresql&logoColor=7dffb2&labelColor=0b0f0d)
+![React](https://img.shields.io/badge/React-0b0f0d?style=flat-square&logo=react&logoColor=7dffb2&labelColor=0b0f0d)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-0b0f0d?style=flat-square&logo=scikitlearn&logoColor=7dffb2&labelColor=0b0f0d)
+![Docker](https://img.shields.io/badge/Docker-0b0f0d?style=flat-square&logo=docker&logoColor=7dffb2&labelColor=0b0f0d)
+![Git](https://img.shields.io/badge/Git-0b0f0d?style=flat-square&logo=git&logoColor=7dffb2&labelColor=0b0f0d)
 
----
+<sub>Also: XGBoost, SHAP, Pandas, SQLAlchemy, PostGIS.</sub>
 
-### POST /contact
-
-```http
-POST /contact
-Content-Type: application/json
-
-{
-  "from": "you",
-  "about": "backend + ML, hackathon teams, or a good conversation"
-}
-```
-
-```json
-{
-  "status": 202,
-  "message": "Accepted. Find me on LinkedIn.",
-  "linkedin": "https://www.linkedin.com/in/kawin-an/",
-  "leetcode": "https://leetcode.com/u/Kawin_code_catalyst/"
-}
-```
+**Certifications:** NPTEL Data Mining, Elite (91%, top 5% of about 2,769) &nbsp;·&nbsp; IBM Data Science Professional Certificate
 
 ---
 
-<div align="center">
+## contact
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Kawin-Ceg&layout=compact&theme=transparent&hide_border=true&title_color=A78BFA&text_color=9CA3AF&langs_count=6" height="150"/>
+<details>
+<summary><b><code>$ ping kawin</code></b></summary>
 
-<sub>Returns 200 OK even on Mondays.</sub>
+<br/>
 
-</div>
+Open to backend and applied ML conversations, hackathon teams, and good technical discussion.
+
+- [LinkedIn](https://www.linkedin.com/in/kawin-an/)
+- [LeetCode](https://leetcode.com/u/Kawin_code_catalyst/)
+
+</details>
+
+<br/>
+
+<div align="center"><sub>end of transmission.</sub></div>
